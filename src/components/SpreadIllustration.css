@@ -1,0 +1,33 @@
+.spread-illus {
+  margin: 0;
+  width: 100%;
+  max-width: min(100%, 520px);
+  align-self: center;
+}
+
+.spread-illus__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-frame);
+  box-shadow: var(--shadow-frame);
+  border: 1px solid var(--color-frame);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spread-illus__twinkle {
+    animation: twinkle 3.2s ease-in-out infinite;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}

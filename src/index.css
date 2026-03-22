@@ -1,0 +1,119 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap");
+
+:root {
+  color-scheme: dark;
+  --color-bg: #0c0e18;
+  --color-bg-elev: #12152a;
+  --color-text: #e8e6f2;
+  --color-muted: #9aa0c0;
+  --color-accent: #f4b95c;
+  --color-accent2: #7dd3c0;
+  --color-frame: rgba(255, 255, 255, 0.08);
+  --color-panel: rgba(18, 21, 42, 0.92);
+  --shadow-frame: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --radius-frame: 18px;
+  --radius-ui: 12px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-ui: "Source Sans 3", system-ui, sans-serif;
+  --illus-sky-top: #141838;
+  --illus-sky-bot: #070812;
+  --illus-glow: #6c5ce7;
+  --illus-star: #f0e7ff;
+  --illus-accent: #f4b95c;
+  --illus-accent-soft: rgba(244, 185, 92, 0.45);
+  --illus-accent2: #7dd3c0;
+  --illus-paper: #f3ead4;
+  --illus-paper2: #e6dcc4;
+  --illus-ink: #2a2138;
+  --illus-path: #9aa0c0;
+  --illus-building: #4a4f6f;
+  --illus-roof: #6a6f92;
+  --illus-funnel: #5c6bc0;
+  --illus-wave: #7dd3c0;
+  --illus-mirror: #b39ddb;
+  --illus-planet: #4a90d9;
+  --illus-cloud: rgba(255, 255, 255, 0.45);
+  --illus-brain: #ce93d8;
+  --illus-dawn: #ffb74d;
+  --illus-moon: #90a4ae;
+  --illus-streak: #ff8a65;
+  --illus-warning: #ef5350;
+  --illus-tower: #78909c;
+  --illus-ship: #b0bec5;
+  --illus-beam: #ff7043;
+  --illus-target: #ef5350;
+  --illus-radio: #81c784;
+  --illus-box: #546e7a;
+  --illus-signal: #aed581;
+  --illus-node: #9575cd;
+  --illus-vr: #64b5f6;
+  --illus-screen: #1e1b2e;
+  --illus-chip: #4dd0e1;
+  --illus-trace: #b2ebf2;
+  --illus-bar: #f4b95c;
+  --illus-bit: #90caf9;
+  --illus-laser: #64b5f6;
+  --illus-atmo: #4fc3f7;
+  --illus-dish: #b0bec5;
+  --illus-glass: #cfd8dc;
+  --illus-world: #64b5f6;
+  --illus-world2: #ffb74d;
+  --illus-line: #eceff1;
+  --illus-ice: #b3e5fc;
+  --illus-crack: #e1f5fe;
+  --illus-ear: #9575cd;
+  --illus-tree: #1b3d2f;
+  --illus-eye: #ff5252;
+  --illus-cage: #ffd54f;
+  --illus-earth: #4a90d9;
+  --illus-dome: #b39ddb;
+  --illus-core: #7e57c2;
+  --illus-saucer: #cfd8dc;
+  --illus-shadow: #000;
+  --illus-sun: #ffd54f;
+  --illus-ring: #ffecb3;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(1200px 600px at 50% -10%, #1a1f3a 0%, var(--color-bg) 55%);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  line-height: 1.55;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--color-accent2);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+button {
+  font-family: inherit;
+}
