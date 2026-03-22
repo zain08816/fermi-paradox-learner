@@ -1,73 +1,38 @@
-# React + TypeScript + Vite
+# Fermi Paradox — illustrated walkthrough
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page web app that walks through the [Fermi paradox](https://en.wikipedia.org/wiki/Fermi_paradox): why we might expect signs of other civilizations, how the question arose, useful frameworks (Drake equation, Great Filter, and more), and common explanations. Content is organized in chapters with short summaries on each card; opening a card shows the full text, related links, and pointers into Wikipedia.
 
-Currently, two official plugins are available:
+Summaries in the app are written in plain language; structure and facts follow Wikipedia’s Fermi paradox article. See the attribution footer in the app for licensing notes on text and images.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **One scrolling overview** — Jump between chapters (Opening, History, Useful ideas, Possible explanations, Closing) and browse every topic from one page.
+- **Cards and detail modal** — Click a card for the longer explanation, extra links, and Wikipedia.
+- **Shareable URLs** — With a segment open, use **Copy link** to share the current view (`?segment=…` in the URL). The app uses hash-based routing so it works when hosted on static file hosts without server rewrite rules.
+- **Reading progress** — Visited cards are remembered for your browser session (session storage).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+React 19, TypeScript, Vite, React Router (hash router). UI is custom CSS (no component library).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- [Node.js](https://nodejs.org/) (current LTS is a good choice)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Scripts
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+| Command        | Description                          |
+| -------------- | ------------------------------------ |
+| `npm install`  | Install dependencies                 |
+| `npm run dev`  | Start dev server (Vite)              |
+| `npm run build`| Typecheck and production build       |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint                           |
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project layout
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `src/data/explanations.ts` — Chapters, segment copy, Wikipedia URLs, and illustration keys.
+- `src/components/` — Cards, modal, navigation, illustrations, Wikipedia helpers.
+- `src/ExplorerPage.tsx` — Main page: layout, URL state, visited tracking.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+To add or edit topics, extend the `chapters` and `spreads` data in `explanations.ts` and wire any new illustration variants in the illustration components.
